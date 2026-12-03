@@ -175,10 +175,10 @@ cp -r app/vote app/result app/worker exercises/01-dockerfile/exercise/
 
    | Measure | Value |
    |---------|-------|
-   | worker image size, single stage (build with the build stage only) | |
-   | worker image size, multi-stage | |
-   | vote rebuild time after changing `vote/main.py`, code copied before the install | |
-   | vote rebuild time after changing `vote/main.py`, code copied after the install | |
+   | worker image size, single stage (build with the build stage only) | 755 MB (145 MB compressed) |
+   | worker image size, multi-stage | 24.5 MB (7.88 MB compressed) |
+   | vote rebuild time after changing `vote/main.py`, code copied before the install | 1m 17.9s (≈ 78 s) |
+   | vote rebuild time after changing `vote/main.py`, code copied after the install | 0.52 s |
 
 6. Build vote with `--build-arg APP_VERSION=1.0`, run it, and request the page.
 
