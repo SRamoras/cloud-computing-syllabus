@@ -12,7 +12,7 @@ RUN CGO_ENABLED=0 go build -o /worker ./cmd/worker
 
 
 FROM scratch
-
+USER 1000:1000
 COPY --from=build /worker /worker
 
 ENTRYPOINT ["/worker"]
