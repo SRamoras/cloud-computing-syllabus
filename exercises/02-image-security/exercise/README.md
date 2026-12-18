@@ -43,6 +43,27 @@ $ docker run --rm result sh -c 'find / -name ".env" 2>/dev/null'
 
 There is no `.env` in `/app` and `find` finds none anywhere in the image. `COPY . .` stayed cached after the `.env` was created, so the file never reached the build context.
 
+## Tasks 3 and 4 — Vulnerability scans
+
+All scans use `trivy image --severity CRITICAL,HIGH --ignore-unfixed <image>`.
+
+| Report | Image | Base | OS packages | Language packages |
+|---|---|---|---|---|
+| `trivy-before.txt` | result | `node:20` (Debian 12) | 1695 (HIGH 1640, CRITICAL 55) | 37 (HIGH 35, CRITICAL 2) |
+| `trivy-after.txt` | result | `node:24-alpine` (Alpine 3.25) | 3 (HIGH 3, CRITICAL 0) | 22 (HIGH 22, CRITICAL 0) |
+| `trivy-vote.txt` | vote | `python:3.12-slim` (Debian 13) | 11 (HIGH 11, CRITICAL 0) | 0 |
+| `trivy-worker.txt` | worker | `scratch` (Go binary) | — | 0 |
+
+None of the final reports has a `CRITICAL`. The vote base changed from `python:3.16.0a2-trixie` (217 HIGH/CRITICAL, 1 CRITICAL) to `python:3.12-slim`, which also matches the Python version `requirements.txt` was compiled for.
+
 ## Task 5 — Trivy version and scan date
 
-_TODO_
+```
+$ trivy --version
+Version: 0.77.0
+Vulnerability DB:
+  Version: 2
+  UpdatedAt: 2026-12-18 13:11:18 UTC
+```
+
+Scans run on **2026-12-18** (between 19:28 and 19:34 UTC).
