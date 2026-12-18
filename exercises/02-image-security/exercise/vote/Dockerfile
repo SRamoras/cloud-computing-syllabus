@@ -1,4 +1,4 @@
-FROM python:3.16.0a2-trixie
+FROM python:3.12-slim
 
 WORKDIR /app
 
