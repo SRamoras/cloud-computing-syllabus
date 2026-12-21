@@ -17,7 +17,8 @@ Copy the repository at this commit into `src/` (see [PROJECT.md](../PROJECT.md))
 ## Components
 
 ```
-browser ──> frontend ──(same origin, /api)──> api ──> db
+browser (same origin) ── /api, /auth, /logout, /health ──> api ──> db
+                     └── all other UI paths ────────────> frontend
 ```
 
 | Component | Source in the repo | Built with | Role |
