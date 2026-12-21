@@ -46,7 +46,7 @@ Things you must deal with. How is up to you.
 - `REACT_APP_SERVERURL` works differently from `REACT_APP_APPID`: it is read from `window.RUNTIME_ENV`, filled in by `entrypoint.sh` from the environment each time the frontend container starts, not at build time.
 - Keep the internal Parse mount at `/app` and the API listening on port `8080`: the pinned code uses `http://localhost:8080/app` for internal calls, including signing. Route `/app` to the API through the Gateway and set `SERVER_URL` to that browser-facing API URL, including `/app`.
 - `MASTER_KEY` gives full read and write access to every collection through the Parse REST API and the Parse Dashboard. It is a plain environment variable with no default.
-- A document-signing certificate is required: `PFX_BASE64` (a base64-encoded PFX/P12 file) and `PASS_PHRASE`. The repository ships a development certificate under `cert/`.
+- Signing requires `PFX_BASE64` (a base64-encoded PFX/P12 file) and `PASS_PHRASE`. Omit the upstream development private key and signing bundles in `cert/` from the public source copy. Use your own disposable test signing certificate and supply its bundle and passphrase as uncommitted secrets.
 - Without SMTP or Mailgun variables set, the api still starts, but it logs a warning and documents are not e-mailed to signers.
 - Local file storage writes under `/usr/src/app/files`, the api's working directory. That path needs a volume to survive a Pod restart.
 - LibreOffice is installed with `apt-get` in the upstream api build, for a docx-to-pdf cloud route. It is a large package and the feature is optional.
