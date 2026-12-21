@@ -113,7 +113,7 @@ The application is deployed with `terraform apply` only. Running `kubectl apply`
 
 Use two workspaces, `dev` and `prod`, with `dev.tfvars` and `prod.tfvars` for the non-secret values; these two files are committed. They run one at a time: two clusters do not fit on a laptop. In `prod`, the API and the frontend have at least 2 replicas and higher requests and limits than in `dev`. Any other difference is your choice, explained in Design decisions.
 
-For each environment in turn: `apply` in `cluster/`, `apply` in `platform/`, check that the application works, then `destroy` in `platform/` and in `cluster/`.
+For each environment in turn: run `terraform apply` in `cluster/`, then deploy `platform/` with Terraform. If your platform uses resources that need the Gateway API definitions at plan time, use an initial Terraform apply to install Envoy Gateway and those definitions before planning and applying the remaining resources. Document the commands for both environments, check that the application works, then run `terraform destroy` in `platform/` before `cluster/`.
 
 ### Terraform rules
 
