@@ -44,7 +44,7 @@ Things you must deal with. How is up to you.
 - `USE_LOCAL` defaults to `false`, which makes the api build an S3 file adapter from the `DO_*` variables. Document files are stored through that adapter unless this is changed.
 - `REACT_APP_APPID` is replaced in the frontend bundle at build time (`vite.config` turns `process.env.REACT_APP_APPID` into a literal). It cannot be changed after the image is built, and it must match the api's `APP_ID`.
 - `REACT_APP_SERVERURL` works differently from `REACT_APP_APPID`: it is read from `window.RUNTIME_ENV`, filled in by `entrypoint.sh` from the environment each time the frontend container starts, not at build time.
-- `SERVER_URL` on the api is a full URL that includes the mount path (for example `.../app`). It is used to build links inside e-mails and to validate signed file URLs; the path part must agree with `PARSE_MOUNT`.
+- Keep the internal Parse mount at `/app` and the API listening on port `8080`: the pinned code uses `http://localhost:8080/app` for internal calls, including signing. Route `/app` to the API through the Gateway and set `SERVER_URL` to that browser-facing API URL, including `/app`.
 - `MASTER_KEY` gives full read and write access to every collection through the Parse REST API and the Parse Dashboard. It is a plain environment variable with no default.
 - A document-signing certificate is required: `PFX_BASE64` (a base64-encoded PFX/P12 file) and `PASS_PHRASE`. The repository ships a development certificate under `cert/`.
 - Without SMTP or Mailgun variables set, the api still starts, but it logs a warning and documents are not e-mailed to signers.
