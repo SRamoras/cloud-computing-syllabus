@@ -48,7 +48,7 @@ Things you must deal with. How is up to you.
 - `BASE_URL` defaults to `http://localhost:8080`, and some behaviour checks whether it is still at that default.
 - CORS middleware is only added to the API when `PRODUCTION` is not set (`mealie/app.py`). The upstream Docker image sets `PRODUCTION=true`, so the shipped API runs with no CORS middleware at all, whatever origin calls it.
 - `/app/data` holds recipe images and other uploaded files, and needs its own volume; it also doubles as where the auto-generated secret file is written.
-- Migrations run inside the API process itself, as part of its startup (FastAPI `lifespan`, `mealie/db/init_db.py`), not as a separate command.
+- The FastAPI lifespan invokes `mealie.db.init_db` on startup, but the same initializer can run separately as `python -m mealie.db.init_db`. Run it once before starting multiple API replicas; the startup hooks then see the migrated schema and skip the Alembic upgrade.
 - The official `postgres` image needs `pg_trgm`, which `init_db.py` creates itself on a Postgres connection, so it must be allowed to run `CREATE EXTENSION`.
 - The production Dockerfile builds the frontend with Node/pnpm and the backend with `uv`/pip in separate stages, and installs OS packages for `ffmpeg`, LDAP and other optional features; a minimal backend build looks different from upstream's.
 - The container listens on a dual-stack socket by default (`mealie/main.py`); `API_HOST` binds a single address if you need one.
