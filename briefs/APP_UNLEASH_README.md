@@ -41,7 +41,7 @@ Which of these are secrets and which are configuration is for you to decide, and
 
 Things you must deal with. How is up to you.
 
-- Upstream's `Dockerfile` builds a **single** image: it builds the frontend, moves `frontend/build` into the server's build output, and the Express server serves it as static files from the same origin as the API (`src/lib/app.ts`).
+- Upstream's `Dockerfile` builds a **single** image and copies `frontend/build` into the server's build output. Even with a separate frontend image, the unmodified API reads `index.html` and loads `favicon.ico` from its public folder at startup (`src/lib/app.ts`), before it can serve API requests. Keep those files in the API image or explicitly disable the API's frontend startup code.
 - The frontend has no build-time or runtime API URL setting: relative paths only work when frontend and api share an origin. A separate frontend container needs its own way to reach the api.
 - `UNLEASH_FRONTEND_API_ORIGINS` defaults to `*`, open to every origin.
 - `DATABASE_URL` and the separate `DATABASE_HOST`/`DATABASE_NAME`/`DATABASE_USERNAME`/`DATABASE_PASSWORD` variables are both read; with none of them set, the api has no database to connect to and fails to start.
