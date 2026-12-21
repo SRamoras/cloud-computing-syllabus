@@ -49,9 +49,10 @@ README.md
 compose.yaml
 trivy-api.txt
 trivy-frontend.txt
-src/                upstream code, copied at the pinned commit
-api/                Dockerfile and .dockerignore; build context src/
-frontend/           Dockerfile and .dockerignore; build context src/
+src/                upstream code, copied at the pinned commit; build context for both images
+                    with a shared .dockerignore at the context root
+api/                Dockerfile
+frontend/           Dockerfile
 scripts/            load-image.sh, and any other script you need
 infra/cluster/      Terraform: the minikube cluster
 infra/platform/     Terraform: namespace, Gateway, images and the application,
