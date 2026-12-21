@@ -33,7 +33,11 @@ spec:
           command:
             - sh
             - -c
-            - echo "$(date) $(hostname)" >> /data/log.txt; httpd -f -p 8080 -h /data
+            - echo "$(date) $(hostname)" >> /data/log.txt && exec httpd -f -p 8080 -h /data
+          readinessProbe:
+            httpGet:
+              path: /log.txt
+              port: 8080
           ports:
             - containerPort: 8080
           volumeMounts:
