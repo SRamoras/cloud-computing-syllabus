@@ -11,6 +11,7 @@ redis:8.8.4-alpine
 nginx:1.30.6-alpine
 nginx:1.31.8-alpine
 curlimages/curl:8.23.0
+busybox:1.37
 
 # Envoy Gateway (session 06 and 10). The trainer confirms these tags against
 # the chart version before session 06.

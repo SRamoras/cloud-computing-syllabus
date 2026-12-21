@@ -42,3 +42,6 @@ coverage.out
 
 # Output of the session 09 tutorial
 sessions/09-workspaces/out/
+
+# Wayfinder planning maps (trainer only, never published to students)
+.wayfinder/
