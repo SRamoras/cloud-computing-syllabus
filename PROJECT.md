@@ -92,7 +92,7 @@ In `infra/platform/`, read the cluster with `terraform_remote_state` and `worksp
 
 - the application namespace;
 - Envoy Gateway as a `helm_release` with a fixed chart version, in `envoy-gateway-system`;
-- the images: built by Terraform with the `kreuzwerker/docker` provider (`docker_image` with a `build` block), and loaded into minikube by a `null_resource` that runs `scripts/load-image.sh <profile> <image>` (`minikube image load`), with `triggers` on the image ID so a new image is loaded again. The application resources depend on it;
+- the images: built by Terraform with the `kreuzwerker/docker` provider (`docker_image` with a `build` block), and loaded into minikube by a `null_resource` that runs `scripts/load-image.sh <profile> <image>` (`minikube image load`), with `triggers` on the image ID. Use a new image tag when the build inputs change and reference that tag in the Pod template so Kubernetes rolls out the new image. The application resources depend on the image load;
 - the application, either with `kubernetes_*` resources of the kubernetes provider, or with a `helm_release` of your own chart in `chart/`.
 
 The application must have at least:
