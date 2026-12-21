@@ -15,7 +15,7 @@ You will take a web application from source code to a running cluster, using the
 
 In this module, what you launch matters less than how you launch it. Every exercise uses the same application, a voting app with five services, so that each one picks up where the previous one stopped: the images of exercise 01 end up in the cluster that Terraform creates in exercise 10.
 
-Sessions 01 to 10 each have a demonstration, a guided practice and an individual exercise. Sessions 11 to 13 are for the module project.
+Sessions 01 to 10 each have a demonstration, a guided practice and an individual exercise. Sessions 11 to 13 are for the individual module project, defined in [PROJECT.md](PROJECT.md): each student deploys a different open-source application.
 
 ## Getting started
 
@@ -61,7 +61,7 @@ You only write in `exercises/`.
 
 `app/` has no Dockerfiles, Compose files or Kubernetes manifests. Writing them is the work of the exercises.
 
-You may launch a different application instead (your Project I implementation ...) if it has at least three tiers (for example a web front end, an API or worker, and a database), and if in exercises 01 and 02 you build at least one of its images from source code, starting from a language base image (`python`, `node`, `php`, `golang`), not from a ready-made application image such as `wordpress`. Say so at the top of each exercise README, and adapt each task to it (ports, database, health checks). The reference solutions use the voting app only.
+You may launch a different application instead (your Project I implementation ...) if it has at least three tiers (for example a web front end, an API or worker, and a database), and if in exercises 01 and 02 you build at least one of its images from source code, starting from a language base image (`python`, `node`, `php`, `golang`), not from a ready-made application image such as `wordpress`. Say so at the top of each exercise README, and adapt each task to it (ports, database, health checks). The reference solutions use the voting app only. This applies to exercises 01 to 10 only: in the project, the application is assigned (see [PROJECT.md](PROJECT.md)).
 
 ## Example code for each session
 
@@ -106,7 +106,7 @@ If you miss a session, submit its exercise by the same deadline, starting from t
 
 Challenges are optional and not marked. They have no reference solution. Use them to go further when you finish the exercise early.
 
-Sessions 11 to 13 are dedicated to the module project, which is defined in its own brief.
+Sessions 11 to 13 are dedicated to the module project, which is defined in [PROJECT.md](PROJECT.md). The project is 40% of the module mark.
 
 ## Sessions
 
@@ -890,15 +890,23 @@ Folder: `exercises/10-platform/challenge/`
 
 ### Theory
 
-Defined in the project brief, to be published.
+A database keeps its data on disk and is reached by a stable address. A Deployment gives its Pods random names, and all its replicas share the same PersistentVolumeClaim. A **StatefulSet** gives each Pod a stable identity instead:
+
+- a fixed name, `<statefulset>-0`, `<statefulset>-1`, …, kept when the Pod is deleted and created again;
+- a DNS name per Pod, `<pod>.<service>`, through a **headless Service** (`clusterIP: None`) named in `serviceName`;
+- its own PersistentVolumeClaim, created from `volumeClaimTemplates`, that follows the Pod and is not deleted with the StatefulSet.
+
+Pods start in order and stop in reverse order. That is why the database of your project runs as a StatefulSet, with one replica.
+
+Documentation: [StatefulSets](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) and the tutorial [StatefulSet Basics](https://kubernetes.io/docs/tutorials/stateful-application/basic-stateful-set/).
 
 ### Tutorial
 
-Defined in the project brief, to be published.
+Session 11: follow [sessions/11-statefulset/README.md](sessions/11-statefulset/README.md). Sessions 12 and 13 are support sessions for the project, with no new content.
 
-### Exercise (group)
+### Exercise (individual)
 
-Defined in the project brief, to be published.
+The module project: read [PROJECT.md](PROJECT.md), then the brief of the application assigned to you in [briefs/](briefs/).
 
 ---
 
@@ -915,12 +923,14 @@ Documentation:
 - Docker: https://docs.docker.com/
 - Trivy: https://trivy.dev/
 - Kubernetes: https://kubernetes.io/docs/
+- StatefulSets: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
 - minikube: https://minikube.sigs.k8s.io/docs/
 - Helm: https://helm.sh/docs/
 - Gateway API: https://gateway-api.sigs.k8s.io/
 - Envoy Gateway: https://gateway.envoyproxy.io/
 - Terraform: https://developer.hashicorp.com/terraform
 - minikube provider for Terraform: https://registry.terraform.io/providers/scott-the-programmer/minikube/latest
+- Docker provider for Terraform: https://registry.terraform.io/providers/kreuzwerker/docker/latest
 - CKA exam curriculum: https://github.com/cncf/curriculum
 
 Application:
