@@ -51,7 +51,7 @@ Things you must deal with. How is up to you.
 - `/app/backend/logs` is another writable directory the container expects.
 - The api runs as a fixed non-root `appuser` (UID/GID 1000 by default in the upstream Dockerfile) and the data/logs directories must be writable by whatever UID your container runs as.
 - The database needs PostgreSQL 17 or later with the ICU and lz4 extensions built in; the official `postgres` image has both, but not every tag or variant does.
-- Alembic migrations run automatically every time the api process starts, including on a second replica that starts at the same time.
+- Startup runs Alembic and the data migrations under a PostgreSQL advisory lock. Replicas starting together wait for the lock and only apply pending migrations, so the built-in startup sequence satisfies the project's once-only migration requirement.
 - A durable-job worker role exists in the same image (`APP_ROLE=worker`), gated by `JOBS_ENABLED`, which defaults to `false`. It is optional and stays off by default.
 - Redis and S3 object storage are optional extras of the same codebase, selected by `STATE_URI`/`REDIS_URL`/`STORAGE_URI`; none are required for a single-node deployment.
 - Upstream ships only a Dockerfile and a `docker-compose.yml.example`. There is no Helm chart.
