@@ -59,7 +59,8 @@ Base path `/api`. The api serves its OpenAPI document at `/docs/openapi`.
 
 | Method | Path | What it does | Auth |
 |--------|------|--------------|------|
-| GET | `/health` | Returns `{"health":"GOOD"}` when the instance is ready to serve requests. Good first check that the api is up. | no |
+| GET | `/health` | Returns `{"health":"GOOD"}` when the HTTP process responds; it does not test readiness. | no |
+| GET | `/ready` | Returns 503 while the frontend API cache is not ready or when the optional database readiness check fails. | no |
 | POST | `/auth/simple/login` | Log in with username and password, returns a session cookie. | no |
 | GET | `/api/admin/user` | Details of the current logged-in user. | session |
 | GET | `/api/admin/projects` | Projects visible to the user (at least `default`). | session |
