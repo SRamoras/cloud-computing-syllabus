@@ -8,7 +8,7 @@ What the demo shows: why a database is a StatefulSet and not a Deployment. Each 
 
 ## Run it
 
-From the root of the repository, on a cluster with a default StorageClass (session 05):
+From the root of the repository, use the `lab` profile for this demo. If you deleted it in session 08, recreate it with `minikube start -p lab --driver docker --nodes 2 --cni calico` (use `--nodes 1` if needed). Run `kubectl config use-context lab`, and if `local-path` is not the only default StorageClass, run `./sessions/05-k8s-config/storage.sh lab` before continuing.
 
 ```bash
 ./scripts/load-images.sh lab      # busybox:1.37 is in images.txt
