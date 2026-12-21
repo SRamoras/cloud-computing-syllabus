@@ -44,7 +44,7 @@ Things you must deal with. How is up to you.
 - `DB_HOST` defaults to `postgres` and `DB_PORT` to `5432`. If you do not set them, the api runs and nothing reaches your database Service.
 - `SECRET_KEY`, `FERNET_KEY`, `DB_PASSWORD` and `ENDURAIN_HOST` are required: the api refuses to start without them (`core/config.py: check_required_env_vars`).
 - The frontend reads the API origin from `window.env.ENDURAIN_HOST`, set by a small script run at container start, not at build time, and not from a Vite env variable.
-- CORS allowed origins are built from `ENDURAIN_HOST`: in production it is the only allowed origin.
+- In production, `ENDURAIN_HOST` is the only allowed browser origin. For the plain-HTTP lab, port-forward the Envoy Gateway Service as in session 06 and use `http://localhost:<port>` for both the browser and `ENDURAIN_HOST`. Endurain's `Secure` refresh cookie works on localhost, but not on non-localhost HTTP addresses.
 - `/openapi.json` and the interactive docs only exist when `ENVIRONMENT` is `development` or `demo`; in `production` (the default) there is no OpenAPI endpoint at all.
 - Creating the first user is not open self-registration: it needs a one-time setup token the api prints to its own log at first start.
 - `/app/backend/data` holds uploaded activity files, user images and server images; it needs a volume, or everything is lost when the Pod restarts.
