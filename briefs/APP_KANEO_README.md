@@ -44,7 +44,7 @@ Things you must deal with. How is up to you.
 - Upstream also ships `Dockerfile.kaneo`, an all-in-one image that bundles both parts, and a `compose.yml` that uses it.
 - The api needs `AUTH_SECRET` to start: without it, or with fewer than 32 characters, it refuses to start.
 - `KANEO_API_URL` and `KANEO_CLIENT_URL` have defaults (`http://localhost:1337` and `http://localhost:5173`): if left unset, the api logs its address as localhost and the OpenAPI document advertises `https://cloud.kaneo.app` as its server.
-- If neither `CORS_ORIGINS` nor `KANEO_CLIENT_URL` is set, the api refuses cross-origin requests; same-origin deployments are unaffected.
+- Set `KANEO_CLIENT_URL` to the exact browser origin in both workspaces, and use `CORS_ORIGINS` if you need an explicit allow-list. With neither set, the API refuses cross-origin requests only when `NODE_ENV=production`; otherwise it reflects the request origin with credentials.
 - The frontend's env substitution runs over every built `.js` file at container start, scanning for placeholders: a read-only filesystem on that layer breaks it.
 - The frontend's nginx config writes to `/var/lib/kaneo` (assets, nginx temp dirs) rather than the default nginx paths.
 - The database connection falls back to `POSTGRES_HOST=postgres`, `POSTGRES_DB=kaneo`, `POSTGRES_USER=kaneo` and port 5432 if `DATABASE_URL` is not set, but `POSTGRES_PASSWORD` is still required to build it.
