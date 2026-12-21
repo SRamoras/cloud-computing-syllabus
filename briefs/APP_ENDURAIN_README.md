@@ -100,7 +100,7 @@ users ──< activities ──< activity_laps
 
 Through the Gateway, in a browser:
 
-1. Complete onboarding with the setup token from the api's log to create the first administrator, then log in.
+1. Complete onboarding with the setup token from the API log, then log in. With multiple API replicas, configure a shared state provider (for example via `REDIS_URL`) before onboarding, or use Terraform to start one API replica for onboarding and scale to the required replica count before proceeding.
 2. Add a gear item (e.g. a bike), then upload an activity file for it.
 3. Delete the database Pod (`kubectl delete pod -n <ns> <db-pod>`); when it is back, log in again and the gear item and the activity are still there.
 
