@@ -31,7 +31,7 @@ browser ──> frontend ──(/api)──> api ──> db
 | Component | Listens on | Reads |
 |-----------|-----------|-------|
 | api | 9000 (`API_PORT`) | `DB_ENGINE`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_SERVER`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_URL_OVERRIDE`, `BASE_URL`, `ALLOW_SIGNUP`, `SECRET`, `SESSION_SECRET`, `TOKEN_TIME` |
-| frontend | the port of the web server you choose | no env var for the API URL: the built app calls relative `/api/...` paths, on the same origin it was loaded from |
+| frontend | the port of the web server you choose | no env var for the API URL: the built app calls relative `/api/...` paths from the browser, so frontend and api must answer on the same origin the browser sees |
 | db | 5432 | the standard variables of the official `postgres` image |
 
 Which of these are secrets and which are configuration is for you to decide, and to justify in Design decisions.

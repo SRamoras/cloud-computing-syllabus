@@ -31,7 +31,7 @@ browser ──> frontend ──(/api/v1)──> api ──> db
 | Component | Listens on | Reads |
 |-----------|-----------|-------|
 | api | 8080 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_DATABASE`, `SECRET_KEY`, `FERNET_KEY`, `ENDURAIN_HOST`, `TZ` |
-| frontend | the port of the web server you choose | the API URL, from `window.env.ENDURAIN_HOST`, written into a runtime `env.js` file when the container starts (upstream does it in `docker/start.sh`) |
+| frontend | the port of the web server you choose | the API URL, from `window.env.ENDURAIN_HOST`, written into a runtime `env.js` file (upstream's `docker/start.sh` does this; the mechanism, not the script, is what you reproduce) |
 | db | 5432 | the standard variables of the official `postgres` image |
 
 Which of these are secrets and which are configuration is for you to decide, and to justify in Design decisions.
@@ -51,7 +51,7 @@ Things you must deal with. How is up to you.
 - `/app/backend/logs` is another writable directory the container expects.
 - The api runs as a fixed non-root `appuser` (UID/GID 1000 by default in the upstream Dockerfile) and the data/logs directories must be writable by whatever UID your container runs as.
 - The database needs PostgreSQL 17 or later with the ICU and lz4 extensions built in; the official `postgres` image has both, but not every tag or variant does.
-- Alembic migrations run automatically every time the api process starts, including on a second replica: there is no separate migration step to orchestrate.
+- Alembic migrations run automatically every time the api process starts, including on a second replica that starts at the same time.
 - A durable-job worker role exists in the same image (`APP_ROLE=worker`), gated by `JOBS_ENABLED`, which defaults to `false`. It is optional and stays off by default.
 - Redis and S3 object storage are optional extras of the same codebase, selected by `STATE_URI`/`REDIS_URL`/`STORAGE_URI`; none are required for a single-node deployment.
 - Upstream ships only a Dockerfile and a `docker-compose.yml.example`. There is no Helm chart.

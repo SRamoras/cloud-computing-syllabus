@@ -17,7 +17,7 @@ Copy the repository at this commit into `src/` (see [PROJECT.md](../PROJECT.md))
 ## Components
 
 ```
-browser ──> frontend ──(api)──> api ──> db
+browser ──> frontend ──(VITE_API_BASE_URL)──> api ──> db
 ```
 
 | Component | Source in the repo | Built with | Role |

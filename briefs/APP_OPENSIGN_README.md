@@ -96,7 +96,7 @@ contracts_Users ──< contracts_Document >──< contracts_Signature
 Through the Gateway, in a browser:
 
 1. Sign up for an account and log in.
-2. Upload a document, place a signature field for yourself, and sign it.
+2. Upload a document, add yourself as the signer and sign it in the browser. No e-mail needs to arrive: SMTP is optional.
 3. Delete the database Pod (`kubectl delete pod -n <ns> <db-pod>`); when it is back, log in again and the document is still there.
 
 Paste the matching evidence in your README (Verify section): `curl` of `/` through the Gateway, a screenshot of step 2, and the `kubectl` commands of step 3 with their output.

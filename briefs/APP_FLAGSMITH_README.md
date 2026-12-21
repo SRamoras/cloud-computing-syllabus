@@ -24,7 +24,7 @@ browser ──> frontend ──(FLAGSMITH_API_URL)──> api ──> db
 
 | Component | Source in the repo | Built with | Role |
 |-----------|--------------------|------------|------|
-| api | `api/` | Python, Django/DRF | REST API under `/api/v1`. Tables are created by its migrations, run as a separate step. |
+| api | `api/` | Python, Django/DRF | REST API under `/api/v1`. Tables are created by its migrations, a command of their own (`migrate`), separate from `serve`. |
 | frontend | `frontend/` | React, rspack, plus a small Express server (`frontend/api/index.js`) | Serves the built static app and hands the browser its runtime configuration, including the API URL. |
 | db | none | official `postgres` image | Stores organisations, projects, environments, features and users. |
 
@@ -50,7 +50,7 @@ Things you must deal with. How is up to you.
 - The container's default command is `migrate-and-serve` (`Dockerfile` `CMD`), which runs migrations and then serves in the same process. Upstream's own compose file instead runs a separate `migrate-db` service with `command: migrate` before the `serve` service starts.
 - `FLAGSMITH_DOMAIN` and `FLAGSMITH_FRONTEND_URL` default to `localhost:8000` and `http://localhost:8080` in the example compose file, not to the addresses a browser will use through the Gateway.
 - The frontend's Express server reads `FLAGSMITH_API_URL` at container start and serves it to the browser through `/config/project-overrides`; it is not baked in at build time.
-- `CORS_ORIGIN_ALLOW_ALL` defaults to `not COOKIE_AUTH_ENABLED`, and `COOKIE_AUTH_ENABLED` defaults to `false`, so CORS is wide open unless cookie authentication is turned on.
+- `CORS_ORIGIN_ALLOW_ALL` defaults to `not COOKIE_AUTH_ENABLED`, and `COOKIE_AUTH_ENABLED` defaults to `false`, so CORS is wide open unless cookie authentication is turned on. `CORS_ALLOWED_ORIGINS` is only consulted when `CORS_ORIGIN_ALLOW_ALL` is `false`.
 - `TASK_RUN_METHOD` defaults to `SEPARATE_THREAD` unless `RUN_BY_PROCESSOR` is set; the separate `flagsmith-task-processor` service in upstream's compose file is only needed for the other mode.
 - `USE_POSTGRES_FOR_ANALYTICS` defaults to `false`; the `INFLUXDB_*` variables default to empty strings, so usage analytics have nowhere to go unless one of the two is configured.
 - Redis is read with `DJANGO_REDIS_IGNORE_EXCEPTIONS` defaulting to `true`, so a missing Redis does not raise an error; it is used only as an optional cache.
