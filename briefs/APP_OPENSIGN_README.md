@@ -99,4 +99,4 @@ Through the Gateway, in a browser:
 2. Upload a document, add yourself as the signer and sign it in the browser. No e-mail needs to arrive: SMTP is optional.
 3. Delete the database Pod (`kubectl delete pod -n <ns> <db-pod>`); when it is back, log in again and the document is still there.
 
-Paste the matching evidence in your README (Verify section): `curl` of `/` through the Gateway, a screenshot of step 2, and the `kubectl` commands of step 3 with their output.
+Paste the matching evidence in your README (Verify section): a `curl` request through the Gateway that returns `opensign-server is running !!!` from the API, a screenshot of step 2, and the `kubectl` commands of step 3 with their output. If the frontend serves `/` on the same hostname, expose the API's `GET /` on a separate hostname or rewrite an exact health path to `/` on the API Service.
