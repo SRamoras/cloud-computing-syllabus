@@ -44,8 +44,8 @@ Things you must deal with. How is up to you.
 - When `SERVE_FRONTEND` is true, the api asserts that `API_PREFIX` starts with `/` at startup, and fails if it does not.
 - `API_PREFIX` defaults to an empty string: every route, including the health check, sits at the root path with no prefix.
 - The frontend reads the API URL from `VITE_API_BASE_URL` at build time: it is fixed in the JavaScript bundle and cannot be changed once the image is built.
-- `PG_DSN` defaults to a placeholder DSN pointing at `localhost`. If you do not change it, the api starts and nothing reaches PostgreSQL.
-- `JWT_SECRET` has no default: the api does not start without it.
+- The API connects to PostgreSQL before it serves requests. Set `PG_DSN` to your PostgreSQL service's connection string; the default points at `localhost`.
+- Set `ENVIRONMENT=PRODUCTION` and supply a private `JWT_SECRET` in both workspaces. The default `DEVELOPMENT` mode supplies a bundled signing secret and built-in admin credentials; do not use those defaults for the deployment.
 - `CORS_ORIGINS` defaults to `*`, open to every origin. The api only logs a warning about it when `ENVIRONMENT` is `PRODUCTION`.
 - Migrations run with Alembic inside the api process on every start, when `AUTO_RUN_MIGRATIONS` is true (the default), including on every replica that starts.
 - If `ADMIN_EMAIL` and `ADMIN_PASSWORD` are both set, the api creates one admin account automatically the first time it finds an empty database. If either is unset, there is no built-in account.
