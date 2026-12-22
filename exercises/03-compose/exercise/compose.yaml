@@ -1,0 +1,44 @@
+services:
+  vote:
+    build: ./vote
+    ports:
+      - "5000:8080"
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+
+  result:
+    build: ./result
+    ports:
+      - "5001:8080"
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGDATABASE: postgres    
+      PGUSER: postgres    
+      PGPASSWORD: postgres   
+
+  worker:
+    build: ./worker
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      PGHOST: db
+      PGPORT: 5432
+      PGDATABASE: postgres
+      PGUSER: postgres
+      PGPASSWORD: postgres
+
+  redis:
+    image: redis:8.8.4-alpine
+
+  db:
+    image: postgres:18.6-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - db-data:/var/lib/postgresql
+
+volumes:
+  db-data:
