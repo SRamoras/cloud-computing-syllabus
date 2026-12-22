@@ -6,6 +6,7 @@ services:
     environment:
       REDIS_HOST: redis
       REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
 
   result:
     build: ./result
@@ -15,8 +16,8 @@ services:
       PGHOST: db
       PGPORT: 5432
       PGDATABASE: postgres    
-      PGUSER: postgres    
-      PGPASSWORD: postgres   
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
 
   worker:
     build: ./worker
@@ -26,17 +27,19 @@ services:
       PGHOST: db
       PGPORT: 5432
       PGDATABASE: postgres
-      PGUSER: postgres
-      PGPASSWORD: postgres
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
 
   redis:
     image: redis:8.8.4-alpine
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}"]
 
   db:
     image: postgres:18.6-alpine
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - db-data:/var/lib/postgresql
 
