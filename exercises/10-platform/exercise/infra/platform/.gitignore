@@ -1,0 +1,12 @@
+# The state holds the cluster certificates in plain text
+*.tfstate
+*.tfstate.*
+
+# Providers, downloaded by terraform init
+.terraform/
+
+# Saved plans and crash logs can hold secrets too
+*.tfplan
+crash.log
+
+# .terraform.lock.hcl is committed: it records the exact provider versions
