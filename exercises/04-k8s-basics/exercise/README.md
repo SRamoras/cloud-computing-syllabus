@@ -79,3 +79,11 @@ vote-6c8d466ff4-tghlc   1/1     Running   0          57s
 A new Pod replaces the deleted one almost immediately, with a new name and a new IP. The other two are not touched.
 
 The **ReplicaSet** (`vote-6c8d466ff4`) creates it: it saw 2 Pods instead of the 3 it must keep. The Deployment does not create Pods itself; it manages the ReplicaSets, one for each version. The Service finds the new Pod by its label, `app: vote`.
+
+## AI usage
+
+I used Claude Code (Anthropic).
+
+- **What it did:** it wrote `k8s/vote.yaml`, `k8s/result.yaml` and this README, helped me create the cluster on macOS, and explained the steps of tasks 4 and 5.
+- **What I did:** I created the cluster, updated vote to 2.0, rolled it back, and deleted the Pod. The outputs of tasks 4 and 5 are from my terminal.
+- **What I changed:** the image tag in `k8s/vote.yaml`, for the update and to go back to 1.0.

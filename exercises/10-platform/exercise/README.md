@@ -122,4 +122,8 @@ Destroy complete! Resources: 1 destroyed.     # cluster
 
 ## AI usage
 
-Claude Code (Anthropic) wrote the Terraform configuration, the changes to the manifests and this README, ran the commands and found the CoreDNS problem.
+I used Claude Code (Anthropic).
+
+- **What it did:** it wrote the Terraform configuration, the changes to the manifests and this README, ran the commands, and found the CoreDNS problem.
+- **What I did:** I asked for the work and for it to be checked before the commit.
+- **What I changed:** nothing in the files it wrote.

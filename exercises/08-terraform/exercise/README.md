@@ -81,3 +81,11 @@ $ minikube profile list
 The cluster `app` is gone. `lab` is the cluster of sessions 04 to 07, which was not created by Terraform, so `destroy` does not touch it.
 
 `destroy` left an empty Docker network called `app`, removed with `docker network rm app`.
+
+## AI usage
+
+I used Claude Code (Anthropic).
+
+- **What it did:** it wrote `main.tf`, `.gitignore` and this README, and ran `apply`, the plans and `destroy`.
+- **What I did:** I asked for the work and read its explanation of the plan and of the replacement.
+- **What I changed:** nothing in the files it wrote.

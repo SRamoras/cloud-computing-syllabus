@@ -81,3 +81,11 @@ In both clusters `local-path` was the only default StorageClass. The addon `defa
 Production. Workspaces only separate the state: the code, the backend and the credentials are the same. Whoever can change `dev` can also change production, and running `terraform destroy` in the wrong workspace is enough to delete it.
 
 Instead, I would give production its own folder, with its own backend, account and credentials, and put the common code in a module that every environment uses. A mistake in `dev` then has no permission to reach production.
+
+## AI usage
+
+I used Claude Code (Anthropic).
+
+- **What it did:** it wrote the Terraform files and this README, and created and destroyed both environments.
+- **What I did:** I questioned how the files were organised, and we compared the options for the `locals`.
+- **What I changed:** at my suggestion, the `locals` moved out of `main.tf`; they are now in `locals.tf`.

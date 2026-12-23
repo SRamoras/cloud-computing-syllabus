@@ -77,3 +77,11 @@ Before the NetworkPolicies were applied, the same connection was open (`curl -v`
 ```
 
 The Pod has no label that a policy allows, so only `deny-all-ingress` applies to its traffic. The packets are dropped, not refused, which is why the connection times out.
+
+## AI usage
+
+I used Claude Code (Anthropic).
+
+- **What it did:** it installed Envoy Gateway, wrote `k8s/gateway.yaml`, `k8s/netpol.yaml` and this README, and ran the tests of task 4.
+- **What I did:** I opened the app through the Gateway from my machine, and went through with it how the Gateway chooses a Service by host name.
+- **What I changed:** nothing in the files it wrote.

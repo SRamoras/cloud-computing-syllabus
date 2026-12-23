@@ -74,3 +74,11 @@ $ kubectl exec deployment/db -- psql -U postgres -c 'SELECT vote, count(*) FROM 
 A vote cast after that is counted too: `{"a":3,"b":3,"total":6}`.
 
 The data is in the PVC `db-data`, not in the Pod. The new Pod mounts the same volume and PostgreSQL finds its files there. Deleting the PVC would delete the votes.
+
+## AI usage
+
+I used Claude Code (Anthropic).
+
+- **What it did:** it wrote the manifests and this README, created the Secrets, deployed the app and ran the persistence test of task 5.
+- **What I did:** I went through the files with it, to understand what goes in a ConfigMap and what goes in a Secret, what each object is for, and what happens on `kubectl apply`.
+- **What I changed:** nothing in the files it wrote.
