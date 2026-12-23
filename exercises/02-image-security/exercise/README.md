@@ -67,3 +67,7 @@ Vulnerability DB:
 ```
 
 Scans run on **2026-12-18** (between 19:28 and 19:34 UTC).
+
+## AI usage
+
+I used Claude (Anthropic) to run the Trivy scans and to write this README, with its commands and outputs. I made the changes to the Dockerfiles and to the `.dockerignore` files myself.
