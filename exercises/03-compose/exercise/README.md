@@ -135,3 +135,11 @@ $ docker run --rm --network exercise_default curlimages/curl:8.23.0 \
 ```
 
 All three containers write to the same Redis, so a vote counts the same whichever one answers it.
+
+## AI usage
+
+I used Claude Code (Anthropic).
+
+- **What it did:** it reviewed and corrected my `compose.yaml` in tasks 1 and 2, added the healthchecks and the start order of task 3, and wrote this README.
+- **What I did:** I wrote the first version of `compose.yaml`, with the five services, and moved the credentials to `.env`, asking it to check each step.
+- **What I changed:** I asked for corrections until the result followed the tasks of the brief.
