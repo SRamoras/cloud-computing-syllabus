@@ -1,0 +1,18 @@
+# 50% of the requests to vote 1.0 and 50% to vote 2.0.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: vote
+spec:
+  parentRefs:
+    - name: voting
+  hostnames:
+    - vote.localhost
+  rules:
+    - backendRefs:
+        - name: vote-v1
+          port: 80
+          weight: 50
+        - name: vote-v2
+          port: 80
+          weight: 50

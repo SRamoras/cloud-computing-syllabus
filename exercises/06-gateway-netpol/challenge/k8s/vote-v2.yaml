@@ -1,0 +1,72 @@
+# The canary: the new version of vote, with 1 replica. How much traffic it gets
+# depends on the weights of the HTTPRoute, not on the number of replicas.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vote-v2
+  labels:
+    app: vote
+    version: "2.0"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vote
+      version: "2.0"
+  template:
+    metadata:
+      labels:
+        app: vote
+        version: "2.0"
+    spec:
+      containers:
+        - name: vote
+          image: vote:2.0
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: app-config
+          env:
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: redis
+                  key: password
+          ports:
+            - containerPort: 8080
+          # Not ready: the Pod leaves the Service. /readyz also checks Redis.
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 3
+          # Not alive: the container is restarted. /healthz does not check Redis,
+          # so an outage there does not restart this container.
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              cpu: 500m
+              memory: 192Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vote-v2
+spec:
+  type: ClusterIP
+  selector:
+    app: vote
+    version: "2.0"
+  ports:
+    - port: 80
+      targetPort: 8080
