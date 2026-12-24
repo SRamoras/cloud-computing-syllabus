@@ -1,0 +1,7 @@
+apiVersion: v2
+name: voting
+description: The voting app - vote, result, worker, Redis and PostgreSQL, exposed through a Gateway.
+type: application
+# Version of the chart: change it when the templates change. The versions of the
+# app are the image tags in values.yaml.
+version: 0.1.0

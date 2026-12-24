@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: result
+  labels:
+    app: result
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: result
+  template:
+    metadata:
+      annotations:
+        # Changes with the ConfigMap, so new options restart the Pods.
+        checksum/config: {{ include (print $.Template.BasePath "/config.yaml") . | sha256sum }}
+      labels:
+        app: result
+    spec:
+      containers:
+        - name: result
+          image: "result:{{ .Values.images.result }}"
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+          envFrom:
+            - configMapRef:
+                name: app-config
+          env:
+            # Next.js listens on $HOSTNAME, which is the Pod name by default;
+            # 0.0.0.0 makes it answer on localhost too, for kubectl port-forward.
+            - name: HOSTNAME
+              value: "0.0.0.0"
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secrets.db }}
+                  key: password
+          ports:
+            - containerPort: 8080
+          # Not ready: the Pod leaves the Service. /readyz also checks PostgreSQL.
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 3
+          # Not alive: the container is restarted. /healthz does not check PostgreSQL,
+          # so an outage there does not restart this container.
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: result
+spec:
+  type: ClusterIP
+  selector:
+    app: result
+  ports:
+    - port: 80
+      targetPort: 8080

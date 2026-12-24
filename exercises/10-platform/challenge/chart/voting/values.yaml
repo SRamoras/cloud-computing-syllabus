@@ -1,0 +1,32 @@
+# Image tags. The images must already be loaded in the cluster.
+images:
+  vote: "1.0"
+  result: "1.0"
+  worker: "1.0"
+  postgres: 18.6-alpine
+  redis: 8.8.4-alpine
+
+# The two options of the vote. Used by vote and result.
+options:
+  a: Cats
+  b: Dogs
+
+vote:
+  replicas: 3
+
+# Existing Secrets, each with the key "password". The chart does not create them,
+# so no password goes through its values. infra/platform creates both.
+secrets:
+  db: db
+  redis: redis
+
+db:
+  storage: 1Gi
+
+# Host names of the HTTPRoutes.
+hosts:
+  vote: vote.localhost
+  result: result.localhost
+
+# Namespace of the Envoy Pods, the only ones that can reach vote and result.
+gatewayNamespace: envoy-gateway-system
