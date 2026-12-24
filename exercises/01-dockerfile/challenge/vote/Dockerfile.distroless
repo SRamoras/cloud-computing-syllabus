@@ -1,0 +1,32 @@
+# The build stage is Debian 13, like the final image, so both have the same
+# Python (3.13, in /usr/bin). pydantic-core is compiled for one Python version:
+# a virtual environment made with python:3.14 would not work in the final stage.
+FROM debian:trixie-slim AS build
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3 -m venv /venv
+
+COPY requirements.txt .
+RUN /venv/bin/pip install --no-cache-dir -r requirements.txt \
+    && /venv/bin/pip uninstall -y pip
+
+
+FROM gcr.io/distroless/python3-debian13
+
+WORKDIR /app
+
+COPY --from=build /venv /venv
+COPY . .
+
+ARG APP_VERSION=dev
+ENV APP_VERSION=${APP_VERSION}
+
+USER 1000:1000
+EXPOSE 8080
+
+# The base image sets ENTRYPOINT to its own python, which does not see /venv.
+ENTRYPOINT ["/venv/bin/python", "-m", "uvicorn"]
+CMD ["vote.main:app", "--host", "0.0.0.0", "--port", "8080"]
