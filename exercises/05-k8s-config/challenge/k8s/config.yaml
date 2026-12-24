@@ -1,0 +1,16 @@
+# Configuration of vote, result and worker. Passwords do not go here: they are
+# in Secrets.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  OPTION_A: "Cats"
+  OPTION_B: "Dogs"
+  REDIS_HOST: "redis"
+  # Set explicitly: the Service "redis" makes Kubernetes inject
+  # REDIS_PORT=tcp://<ip>:6379, which vote rejects because it is not a number.
+  REDIS_PORT: "6379"
+  PGHOST: "db"
+  PGDATABASE: "postgres"
+  PGUSER: "postgres"
