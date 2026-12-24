@@ -9,9 +9,10 @@
 
 The cluster name is `app-${terraform.workspace}`. The number of nodes comes from the map, and `-var nodes=<n>` replaces it. To add an environment, add one line to the map.
 
-A workspace without an entry in the map fails, `default` included, so select one before `validate`, `plan` or `apply`:
+A workspace without an entry in the map fails, `default` included, so select one before `validate`, `plan` or `apply`. From the root of the repository:
 
 ```bash
+cd exercises/09-workspaces/exercise
 terraform init
 terraform workspace select -or-create dev
 terraform apply

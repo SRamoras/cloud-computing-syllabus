@@ -1,5 +1,28 @@
 # Exercise 02 — Image security
 
+| File | What it is |
+|---|---|
+| `vote/`, `result/`, `worker/` | The three services, each with its `Dockerfile` and `.dockerignore`. |
+| `trivy-before.txt` | Scan of result built on `node:20`. |
+| `trivy-after.txt`, `trivy-vote.txt`, `trivy-worker.txt` | Scans of the three final images. |
+
+## Build and scan
+
+From the root of the repository:
+
+```bash
+cd exercises/02-image-security/exercise
+docker build -t vote --build-arg APP_VERSION=1.0 ./vote
+docker build -t result ./result
+docker build -t worker ./worker
+
+trivy image --severity CRITICAL,HIGH --ignore-unfixed --output trivy-after.txt result
+trivy image --severity CRITICAL,HIGH --ignore-unfixed --output trivy-vote.txt vote
+trivy image --severity CRITICAL,HIGH --ignore-unfixed --output trivy-worker.txt worker
+```
+
+The commands below run from the same folder.
+
 ## Task 1 — Non-root user
 
 All three images set a numeric UID in `USER` (`USER 1000:1000`).

@@ -33,6 +33,8 @@ $ curl -s localhost:8085 | grep Version
 $ docker stop ex01-vote-test
 ```
 
+`ex6.png` is a screenshot of the same page in the browser.
+
 ## AI usage
 
 I wrote the Dockerfiles and the `.dockerignore` files, and measured the values of task 5, without AI. Later I used Claude Code (Anthropic) to write this README and to check that the build commands work.

@@ -4,7 +4,10 @@
 
 ## Task 1 — Create the cluster
 
+From the root of the repository. All the commands below run in this folder:
+
 ```
+$ cd exercises/08-terraform/exercise
 $ terraform init
 $ terraform fmt -check
 $ terraform validate

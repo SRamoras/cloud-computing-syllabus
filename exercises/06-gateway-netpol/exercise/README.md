@@ -17,9 +17,11 @@ The last rule uses port 8080, the port of the Pods, not port 80 of the Services:
 
 ## Run it
 
-It needs Envoy Gateway and the GatewayClass `eg` of the session 06 tutorial. From this folder:
+It needs the `lab` cluster with the images `vote:1.0`, `result:1.0` and `worker:1.0` loaded, as in exercises 04 and 05, and Envoy Gateway with the GatewayClass `eg` of the session 06 tutorial. From the root of the repository:
 
 ```bash
+cd exercises/06-gateway-netpol/exercise
+kubectl config use-context lab
 kubectl create namespace voting
 kubectl create secret generic redis -n voting --from-literal=password=<choose one>
 kubectl create secret generic db -n voting --from-literal=password=<choose one>

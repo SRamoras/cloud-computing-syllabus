@@ -4,7 +4,10 @@ The whole voting app (vote, result, worker, Redis and PostgreSQL) runs with one 
 
 ## Run it
 
+From the root of the repository:
+
 ```bash
+cd exercises/03-compose/exercise
 cp .env.example .env        # then set real passwords in .env
 docker compose up -d --build
 docker compose ps
@@ -36,7 +39,7 @@ The credentials are in `.env`, which `.gitignore` keeps out of Git. `.env.exampl
 ```
 POSTGRES_USER=postgres
 POSTGRES_PASSWORD=changeme
-REDIS_PASSWORD=changeme
+REDIS_PASSWORD=changeme2
 ```
 
 Compose replaces `${VARIABLE}` in `compose.yaml` with the values from `.env`:

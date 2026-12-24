@@ -6,12 +6,19 @@
 | `k8s/vote.yaml`, `k8s/result.yaml` | Deployments with probes, requests and limits, and their Services. |
 | `k8s/db.yaml` | PostgreSQL: PVC, Deployment (1 replica, `Recreate`) and the Service `db`. |
 | `k8s/worker.yaml` | Deployment of worker. It has no port, so no Service and no HTTP probes. |
+| `vote/`, `result/`, `worker/` | The services of exercise 02. |
 
 ## Run it
 
-The passwords are in two Secrets, created with a command so that they never reach Git. Create them before applying the manifests. From this folder:
+The passwords are in two Secrets, created with a command so that they never reach Git. Create them before applying the manifests.
+
+It needs the `lab` cluster with `vote:1.0` and `result:1.0` loaded, as in exercise 04. From the root of the repository (on macOS, `load-images.sh` needs a recent bash, `brew install bash`):
 
 ```bash
+cd exercises/05-k8s-config/exercise
+docker build -t worker:1.0 ./worker
+bash ../../../scripts/load-images.sh lab worker:1.0
+kubectl config use-context lab
 ../../../sessions/05-k8s-config/storage.sh lab
 kubectl create secret generic redis --from-literal=password=<choose one>
 kubectl create secret generic db --from-literal=password=<choose one>

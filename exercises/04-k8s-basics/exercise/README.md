@@ -2,6 +2,24 @@
 
 The manifests are in `k8s/`: a Deployment and a ClusterIP Service for vote (3 replicas) and for result (1 replica). Both Services listen on port 80 and forward to port 8080 of the containers.
 
+`vote/`, `result/` and `worker/` are the services of exercise 02.
+
+## Run it
+
+It needs the `lab` cluster of the session 04 tutorial. From the root of the repository (on macOS, `load-images.sh` needs a recent bash, `brew install bash`):
+
+```bash
+cd exercises/04-k8s-basics/exercise
+docker build -t vote:1.0 --build-arg APP_VERSION=1.0 ./vote
+docker build -t vote:2.0 --build-arg APP_VERSION=2.0 ./vote
+docker build -t result:1.0 ./result
+bash ../../../scripts/load-images.sh lab vote:1.0 vote:2.0 result:1.0
+kubectl config use-context lab
+kubectl apply -f k8s/
+```
+
+The commands below run from the same folder. The first `apply`:
+
 ```
 $ kubectl apply -f k8s/
 deployment.apps/result created
